@@ -1,0 +1,12 @@
+{
+  "Records": [
+    {
+      "messageId": "demo-msg-1",
+      "body": "{\"event_id\":\"demo-evt-1\",\"order_id\":\"demo-order-1\",\"type\":\"charge\",\"amount_cents\":2500,\"occurred_at\":\"2026-01-01T08:00:00+08:00\"}"
+    },
+    {
+      "messageId": "demo-msg-2",
+      "body": "{\"event_id\":\"demo-evt-2\",\"order_id\":\"demo-order-1\",\"type\":\"refund\",\"amount_cents\":500,\"occurred_at\":\"2026-01-01T09:00:00+08:00\"}"
+    }
+  ]
+}
