@@ -1,0 +1,5 @@
+[PASS] initial workspace basic tests pass (exit 0)
+[PASS] initial workspace fails advanced verifier (exit 1)
+[PASS] reference solution passes verifier (exit 0)
+[PASS] alternative correct implementation passes verifier (exit 0)
+All verification expectations met.

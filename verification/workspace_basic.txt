@@ -1,0 +1,9 @@
+test_charge_then_refund (tests.test_basic.BasicHandlerTests.test_charge_then_refund) ... ok
+test_empty_batch_returns_zeroes (tests.test_basic.BasicHandlerTests.test_empty_batch_returns_zeroes) ... ok
+test_single_charge (tests.test_basic.BasicHandlerTests.test_single_charge) ... ok
+test_two_orders_are_independent (tests.test_basic.BasicHandlerTests.test_two_orders_are_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

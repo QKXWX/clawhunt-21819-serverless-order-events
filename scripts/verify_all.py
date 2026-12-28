@@ -27,7 +27,7 @@ def main() -> int:
             "zero",
         ),
         (
-            "initial workspace fails advanced verifier (expected)",
+            "initial workspace fails advanced verifier",
             [PYTHON, "verifier/run.py", "--target", "workspace"],
             "nonzero",
         ),

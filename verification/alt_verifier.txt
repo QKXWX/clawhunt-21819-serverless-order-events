@@ -1,0 +1,18 @@
+test_basic_aggregation_uses_injected_store_and_normalizes_timezones (test_verifier.VerifierTests.test_basic_aggregation_uses_injected_store_and_normalizes_timezones) ... ok
+test_default_store_persists_when_context_is_absent (test_verifier.VerifierTests.test_default_store_persists_when_context_is_absent) ... ok
+test_duplicate_event_id_in_same_batch_is_idempotent (test_verifier.VerifierTests.test_duplicate_event_id_in_same_batch_is_idempotent) ... ok
+test_empty_batch_returns_zeroes (test_verifier.VerifierTests.test_empty_batch_returns_zeroes) ... ok
+test_failed_message_ids_are_deduplicated (test_verifier.VerifierTests.test_failed_message_ids_are_deduplicated) ... ok
+test_idempotency_across_invocations_and_new_store_isolation (test_verifier.VerifierTests.test_idempotency_across_invocations_and_new_store_isolation) ... ok
+test_invalid_record_does_not_consume_event_id (test_verifier.VerifierTests.test_invalid_record_does_not_consume_event_id) ... ok
+test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) ... ok
+test_partial_failures_are_isolated_and_ordered (test_verifier.VerifierTests.test_partial_failures_are_isolated_and_ordered) ... ok
+test_randomized_batch_matches_independent_oracle (test_verifier.VerifierTests.test_randomized_batch_matches_independent_oracle) ... ok
+test_refund_can_make_net_negative (test_verifier.VerifierTests.test_refund_can_make_net_negative) ... ok
+test_store_failure_is_isolated (test_verifier.VerifierTests.test_store_failure_is_isolated) ... ok
+test_whitespace_identifiers_and_missing_message_id (test_verifier.VerifierTests.test_whitespace_identifiers_and_missing_message_id) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.003s
+
+OK

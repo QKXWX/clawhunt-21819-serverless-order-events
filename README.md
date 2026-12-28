@@ -8,6 +8,7 @@
 .
 ├── task.md                 # 给候选人的完整任务说明
 ├── VERIFICATION.md         # 本地验证记录（命令、结果、覆盖范围）
+├── verification/           # 实际命令的原始输出与退出码
 ├── workspace/              # 初始工程（遗留实现 + 基础测试）
 ├── solution/               # 参考解（通过 verifier）
 ├── verifier/               # 独立验收测试与替代正确实现

@@ -1,0 +1,165 @@
+test_basic_aggregation_uses_injected_store_and_normalizes_timezones (test_verifier.VerifierTests.test_basic_aggregation_uses_injected_store_and_normalizes_timezones) ... FAIL
+test_default_store_persists_when_context_is_absent (test_verifier.VerifierTests.test_default_store_persists_when_context_is_absent) ... FAIL
+test_duplicate_event_id_in_same_batch_is_idempotent (test_verifier.VerifierTests.test_duplicate_event_id_in_same_batch_is_idempotent) ... FAIL
+test_empty_batch_returns_zeroes (test_verifier.VerifierTests.test_empty_batch_returns_zeroes) ... ok
+test_failed_message_ids_are_deduplicated (test_verifier.VerifierTests.test_failed_message_ids_are_deduplicated) ... ERROR
+test_idempotency_across_invocations_and_new_store_isolation (test_verifier.VerifierTests.test_idempotency_across_invocations_and_new_store_isolation) ... FAIL
+test_invalid_record_does_not_consume_event_id (test_verifier.VerifierTests.test_invalid_record_does_not_consume_event_id) ... ERROR
+test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error) ... ERROR
+test_partial_failures_are_isolated_and_ordered (test_verifier.VerifierTests.test_partial_failures_are_isolated_and_ordered) ... ERROR
+test_randomized_batch_matches_independent_oracle (test_verifier.VerifierTests.test_randomized_batch_matches_independent_oracle) ... ERROR
+test_refund_can_make_net_negative (test_verifier.VerifierTests.test_refund_can_make_net_negative) ... ok
+test_store_failure_is_isolated (test_verifier.VerifierTests.test_store_failure_is_isolated) ... FAIL
+test_whitespace_identifiers_and_missing_message_id (test_verifier.VerifierTests.test_whitespace_identifiers_and_missing_message_id) ... ERROR
+
+======================================================================
+ERROR: test_failed_message_ids_are_deduplicated (test_verifier.VerifierTests.test_failed_message_ids_are_deduplicated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 189, in test_failed_message_ids_are_deduplicated
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\order_events\handler.py", line 25, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_invalid_record_does_not_consume_event_id (test_verifier.VerifierTests.test_invalid_record_does_not_consume_event_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 157, in test_invalid_record_does_not_consume_event_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\order_events\handler.py", line 41, in handler
+    raise ValueError(f"unsupported event type: {event_type}")
+ValueError: unsupported event type: unknown
+
+======================================================================
+ERROR: test_non_list_records_and_non_dict_event_raise_value_error (test_verifier.VerifierTests.test_non_list_records_and_non_dict_event_raise_value_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 205, in test_non_list_records_and_non_dict_event_raise_value_error
+    handler({"Records": "not-a-list"}, context_for(VerifierStore()))
+  File "<repo>\workspace\order_events\handler.py", line 25, in handler
+    body = json.loads(record["body"])
+                      ~~~~~~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+ERROR: test_partial_failures_are_isolated_and_ordered (test_verifier.VerifierTests.test_partial_failures_are_isolated_and_ordered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 129, in test_partial_failures_are_isolated_and_ordered
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\order_events\handler.py", line 25, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_randomized_batch_matches_independent_oracle (test_verifier.VerifierTests.test_randomized_batch_matches_independent_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 330, in test_randomized_batch_matches_independent_oracle
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\order_events\handler.py", line 25, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_whitespace_identifiers_and_missing_message_id (test_verifier.VerifierTests.test_whitespace_identifiers_and_missing_message_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 234, in test_whitespace_identifiers_and_missing_message_id
+    result = handler({"Records": records}, context_for(store))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\order_events\handler.py", line 25, in handler
+    body = json.loads(record["body"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+FAIL: test_basic_aggregation_uses_injected_store_and_normalizes_timezones (test_verifier.VerifierTests.test_basic_aggregation_uses_injected_store_and_normalizes_timezones)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 48, in test_basic_aggregation_uses_injected_store_and_normalizes_timezones
+    self.assertEqual(
+AssertionError: {'pro[125 chars]-01T08:00:00+08:00'}, 'ord-b': {'net_cents': 2[89 chars]: []} != {'pro[125 chars]-01T01:00:00Z'}, 'ord-b': {'net_cents': 200, '[79 chars]: []}
+Diff is 791 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_default_store_persists_when_context_is_absent (test_verifier.VerifierTests.test_default_store_persists_when_context_is_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 222, in test_default_store_persists_when_context_is_absent
+    self.assertEqual(retry["processed"], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_duplicate_event_id_in_same_batch_is_idempotent (test_verifier.VerifierTests.test_duplicate_event_id_in_same_batch_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 74, in test_duplicate_event_id_in_same_batch_is_idempotent
+    self.assertEqual(result["processed"], 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_idempotency_across_invocations_and_new_store_isolation (test_verifier.VerifierTests.test_idempotency_across_invocations_and_new_store_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 92, in test_idempotency_across_invocations_and_new_store_isolation
+    self.assertEqual(retry["processed"], 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_store_failure_is_isolated (test_verifier.VerifierTests.test_store_failure_is_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 175, in test_store_failure_is_isolated
+    self.assertEqual(result["processed"], 2)
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.005s
+
+FAILED (failures=5, errors=6)

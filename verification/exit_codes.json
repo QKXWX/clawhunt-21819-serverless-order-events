@@ -1,0 +1,27 @@
+[
+  {
+    "file": "workspace_basic.txt",
+    "command": "-m unittest discover -s workspace/tests -t workspace -v",
+    "exit_code": 0
+  },
+  {
+    "file": "workspace_verifier.txt",
+    "command": "verifier/run.py --target workspace",
+    "exit_code": 1
+  },
+  {
+    "file": "solution_verifier.txt",
+    "command": "verifier/run.py --target solution",
+    "exit_code": 0
+  },
+  {
+    "file": "alt_verifier.txt",
+    "command": "verifier/run.py --target verifier/alt_solution",
+    "exit_code": 0
+  },
+  {
+    "file": "verify_all.txt",
+    "command": "scripts/verify_all.py",
+    "exit_code": 0
+  }
+]

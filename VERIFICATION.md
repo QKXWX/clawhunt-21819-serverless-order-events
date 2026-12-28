@@ -1,7 +1,8 @@
 # 验证记录
 
-验证环境：Windows 11 x64，Python 3.12.14，无第三方依赖，离线运行。
-验证日期：2026-12-28。
+- 环境：Windows 11 x64（Windows NT 10.0.26300.0），Python 3.12.14，无第三方依赖，离线运行。
+- 记录日期：2026-12-28。
+- 命令实际执行捕获的原始输出保存在 [verification/](verification/)；命令与退出码见 [verification/exit_codes.json](verification/exit_codes.json)。
 
 ## 0. 一键复核
 
@@ -11,17 +12,27 @@
 python scripts\verify_all.py
 ```
 
-结果：四项预期全部通过，退出码 0。该脚本会依次执行下面的四项检查，并断言初始 workspace 的基础测试通过、初始 workspace 在 verifier 上失败、参考解通过、替代实现通过。
+实际输出（原文见 [verification/verify_all.txt](verification/verify_all.txt)）：
+
+```text
+[PASS] initial workspace basic tests pass (exit 0)
+[PASS] initial workspace fails advanced verifier (exit 1)
+[PASS] reference solution passes verifier (exit 0)
+[PASS] alternative correct implementation passes verifier (exit 0)
+All verification expectations met.
+```
+
+退出码：0。
 
 ## 1. 初始 workspace 的基础测试
 
-命令（在仓库根目录）：
+命令：
 
 ```powershell
 python -m unittest discover -s workspace/tests -t workspace -v
 ```
 
-结果：`Ran 4 tests in 0.000s`，`OK`，退出码 0。初始遗留实现通过自带的 4 个基础用例。
+实际运行结果：`Ran 4 tests`，`OK`，退出码 0。原始输出见 [verification/workspace_basic.txt](verification/workspace_basic.txt)。
 
 ## 2. 初始 workspace 跑独立 verifier
 
@@ -31,7 +42,9 @@ python -m unittest discover -s workspace/tests -t workspace -v
 python verifier\run.py --target workspace
 ```
 
-结果（预期失败）：`Ran 13 tests`，`FAILED (failures=5, errors=6)`，退出码 1。初始实现缺少幂等、部分失败隔离、时区规范化和 store 注入，符合“初始状态在关键验收点失败”的设计。
+实际运行结果：`Ran 13 tests`，`FAILED (failures=5, errors=6)`，退出码 1。原始输出见 [verification/workspace_verifier.txt](verification/workspace_verifier.txt)（其中本机绝对路径已脱敏为 `<repo>` / `<python>`，其余输出保持原样）。
+
+说明：初始遗留实现没有实现幂等去重、部分失败隔离、时区规范化和 `context.store` 注入，因此这些高级验收用例失败；这是基准题初始状态的实际测试结果，不是运行环境或命令错误。
 
 ## 3. 参考解跑 verifier
 
@@ -41,7 +54,7 @@ python verifier\run.py --target workspace
 python verifier\run.py --target solution
 ```
 
-结果：`Ran 13 tests in 0.007s`，`OK`，退出码 0。13 个行为测试全部通过，包括随机批次与独立 oracle 的比对。
+实际运行结果：`Ran 13 tests`，`OK`，退出码 0。原始输出见 [verification/solution_verifier.txt](verification/solution_verifier.txt)。
 
 ## 4. 替代正确实现跑 verifier
 
@@ -51,7 +64,7 @@ python verifier\run.py --target solution
 python verifier\run.py --target verifier\alt_solution
 ```
 
-结果：`Ran 13 tests in 0.007s`，`OK`，退出码 0。单文件类式实现与参考解内部结构不同，但通过同一套外部行为测试。
+实际运行结果：`Ran 13 tests`，`OK`，退出码 0。原始输出见 [verification/alt_verifier.txt](verification/alt_verifier.txt)。单文件类式实现与参考解内部结构不同，但通过同一套外部行为测试。
 
 ## 5. 覆盖的关键行为
 
