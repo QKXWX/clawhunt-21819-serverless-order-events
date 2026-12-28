@@ -12,6 +12,7 @@
 ├── solution/               # 参考解（通过 verifier）
 ├── verifier/               # 独立验收测试与替代正确实现
 │   └── alt_solution/       # 结构不同的正确实现（通过 verifier）
+├── scripts/verify_all.py   # 一键复核全部四项预期结果
 ├── LICENSE
 └── SOURCES.md
 ```
@@ -26,6 +27,9 @@
 在仓库根目录执行（使用 Python 3.12）：
 
 ```powershell
+# 0. 一键复核四项预期结果（推荐）
+python scripts\verify_all.py
+
 # 1. 初始工程自带的基础测试（应通过）
 python -m unittest discover -s workspace/tests -t workspace -v
 

@@ -3,6 +3,16 @@
 验证环境：Windows 11 x64，Python 3.12.14，无第三方依赖，离线运行。
 验证日期：2026-12-28。
 
+## 0. 一键复核
+
+命令（在仓库根目录）：
+
+```powershell
+python scripts\verify_all.py
+```
+
+结果：四项预期全部通过，退出码 0。该脚本会依次执行下面的四项检查，并断言初始 workspace 的基础测试通过、初始 workspace 在 verifier 上失败、参考解通过、替代实现通过。
+
 ## 1. 初始 workspace 的基础测试
 
 命令（在仓库根目录）：
